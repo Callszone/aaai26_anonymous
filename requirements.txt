@@ -1,0 +1,10 @@
+transformers>=4.44
+accelerate>=0.30
+datasets>=2.20
+numpy
+pandas
+matplotlib
+seaborn
+pyyaml
+tqdm
+scikit-learn

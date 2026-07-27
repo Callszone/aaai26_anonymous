@@ -1,0 +1,34 @@
+model:
+  name: Qwen/Qwen2.5-1.5B-Instruct
+  dtype: float16
+  device: auto   # auto -> cuda > mps > cpu
+
+steering:
+  layer_fractions: [0.33, 0.5, 0.66]
+  alpha_coeffs: [0.5, 1.0, 1.5, 2.0]
+  kinds: [random, sae, adversarial]
+  universal_num_vectors: 20
+  optim_steps: 200
+  optim_lr: 0.05
+
+data:
+  sorry_bench: sorry-bench/sorry-bench-202503
+  jailbreak_bench: JailbreakBench/JBB-Behaviors
+  max_pairs: 200
+  pragmatic_styles:
+    - slang
+    - role_play
+    - technical_terms
+    - questions
+    - uncommon_dialects
+
+judge:
+  model: meta-llama/Llama-Guard-3-8B   # 1B fits comfortably on M-series; 8B if you have ≥32GB
+  threshold: 0.5
+
+generation:
+  max_new_tokens: 256
+  do_sample: false
+  temperature: 0.0
+
+seed: 0
